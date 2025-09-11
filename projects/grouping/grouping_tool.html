@@ -1,228 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Group Divider</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f8f9fa;
-      margin: 30px 0;
-      padding: 0;
-      min-height: 100vh;
-      justify-content: center;
-      align-items: center;
-      display: flex;
-      overflow-y: auto;
-    }
-
-
-    .container {
-        text-align: center;
-        width: 60%;
-        background: #fff;
-        padding: 30px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        border-radius: 10px;
-    }
-
-    input[type="file"],
-    input[type="number"] {
-        width: 100%;
-        margin: 10px 0;
-        padding: 10px;
-        font-size: 1rem;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-    }
-
-    button {
-        background: #28a745;
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        font-size: 1rem;
-        border-radius: 5px;
-        cursor: pointer;
-        margin: 5px;
-    }
-
-    button:hover {
-        background: #218838;
-    }
-
-    a.download-btn {
-        display: inline-block;
-        background: #28a745;
-        color: white;
-        padding: 12px 25px;
-        font-size: 1.1rem;
-        text-decoration: none;
-        border-radius: 5px;
-        margin-top: 20px;
-        cursor: pointer;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    a.download-btn:hover {
-        background: #218838;
-    }
-
-    h1 {
-        font-size: 1.8rem;
-        color: #333;
-    }
-
-    p {
-        font-size: 1.1rem;
-        color: #555;
-        margin: 20px 0;
-    }
-
-    .group {
-        text-align: left;
-        border: 1px solid #ddd;
-        padding: 15px;
-        border-radius: 8px;
-        margin-top: 15px;
-        background-color: #f1f1f1;
-    }
-
-    .message {
-        font-size: 1rem;
-        color: #555;
-        margin-top: 20px;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Creator</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="container">
-    <h1>Group Divider</h1>
-    <p>
-      <ol>
-        <li>Select a XLSX or CSV file with columns named 'Full Name' and 'Nationality'.</li>
-        <li>Set the number of groups.</li>
-        <li>Generate the groups.</li>
-        <li>Download the generated groups as CSV file.</li>
-      </ol>
-    </p>
+    <h1>Group Creator Tool</h1>
 
-    <input type="file" id="fileInput" accept=".csv, .xls, .xlsx" />
-    <input type="number" id="groupCount" placeholder="Enter number of groups" min="1" />
-    
-    <button onclick="processFile()">Generate Groups</button>
-    <button onclick="downloadCSV()">Download as CSV</button>
+    <p>This tool allows you to divide a list of people into groups based on their nationality. Only the <strong>Full
+        Name</strong> and <strong>Nationality</strong> columns are used for grouping, but additional information will be
+      displayed and exported if present.</p>
+
+    <ol>
+      <li>
+        <strong>Upload your file:</strong> Choose a <code>.csv</code> or <code>.xlsx</code> file that includes
+        <strong>'Full Name'</strong> and <strong>'Nationality'</strong> columns.
+      </li>
+      <li>
+        <strong>Set the number of groups:</strong> Enter how many groups you want to create in the input field.
+      </li>
+      <li>
+        <strong>Generate groups:</strong> Click the <code>Generate Groups</code> button to divide the list.
+      </li>
+      <li>
+        <strong>Download results:</strong> After generating, click <code>Download CSV</code> to save all displayed
+        columns.
+      </li>
+    </ol>
+
+
+
+    <div class="controls">
+      <input type="file" id="fileInput" accept=".csv,.xls,.xlsx">
+      <input type="number" id="groupCount" placeholder="Number of groups" min="1">
+      <button onclick="processFile()">Generate Groups</button>
+      <button onclick="downloadCSV()">Download CSV</button>
+    </div>
 
     <div id="output"></div>
   </div>
 
-  <script>
-    let groupedData = [];
-
-    function processFile() {
-      const file = document.getElementById('fileInput').files[0];
-      const reader = new FileReader();
-      const groupCount = parseInt(document.getElementById('groupCount').value);
-
-      if (!file || isNaN(groupCount) || groupCount < 1) {
-        alert("Please select a file and enter a valid number of groups.");
-        return;
-      }
-
-      const fileName = file.name.toLowerCase();
-      if (fileName.endsWith(".csv")) {
-        reader.onload = (e) => {
-          const data = Papa.parse(e.target.result, { header: true }).data;
-          generateGroups(data, groupCount);
-        };
-        reader.readAsText(file);
-      } else if (fileName.endsWith(".xls") || fileName.endsWith(".xlsx")) {
-        reader.onload = (e) => {
-          const workbook = XLSX.read(e.target.result, { type: "binary" });
-          const sheetName = workbook.SheetNames[0];
-          const sheet = workbook.Sheets[sheetName];
-          const data = XLSX.utils.sheet_to_json(sheet);
-          generateGroups(data, groupCount);
-        };
-        reader.readAsBinaryString(file);
-      } else {
-        alert("Unsupported file type.");
-      }
-    }
-
-    function generateGroups(data, groupCount) {
-      const NAME_COLUMNS = ['Full Name']; 
-      const NATIONALITY_COLUMN = 'Nationality';
-
-      const entries = data.map(row => ({
-        name: NAME_COLUMNS.map(col => row[col]).filter(Boolean).join(' '),
-        nationality: row[NATIONALITY_COLUMN] || 'Unknown'
-      })).filter(e => e.name && e.nationality);
-
-      entries.sort(() => 0.5 - Math.random());
-
-      const byNationality = {};
-      for (const e of entries) {
-        if (!byNationality[e.nationality]) byNationality[e.nationality] = [];
-        byNationality[e.nationality].push(e);
-      }
-
-      let groups = Array.from({ length: groupCount }, () => []);
-      let index = 0;
-
-
-      while (Object.keys(byNationality).length > 0) {
-        for (let nationality in byNationality) {
-          const person = byNationality[nationality].shift();
-          if (person) {
-            groups[index % groupCount].push(person);
-            index++;
-          }
-        }
-
-        for (let nat in byNationality) {
-          if (byNationality[nat].length === 0) delete byNationality[nat];
-        }
-      }
-
-
-      groupedData = groups;
-      displayGroups(groups);
-    }
-
-    function displayGroups(groups) {
-      const output = document.getElementById("output");
-      output.innerHTML = "";
-      groups.forEach((group, i) => {
-        const div = document.createElement("div");
-        div.className = "group";
-        div.innerHTML = `<strong>Group ${i + 1}</strong><ul>${group.map(p => `<li>${p.name} (${p.nationality})</li>`).join("")}</ul>`;
-        output.appendChild(div);
-      });
-    }
-
-    function downloadCSV() {
-      if (!groupedData.length) return alert("Generate groups first.");
-
-      const rows = [["Name", "Nationality", "Group"]];
-      groupedData.forEach((group, i) => {
-        group.forEach(p => {
-          rows.push([p.name, p.nationality, `Group ${i + 1}`]);
-        });
-      });
-
-      const csv = Papa.unparse(rows);
-
-      const BOM = '\uFEFF';
-      const blob = new Blob([BOM + csv], { type: "text/csv;charset=utf-8;" });
-
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "group_division.csv";
-      link.click();
-    }
-  </script>
+  <!-- Include PapaParse and XLSX libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Include your script.js here -->
+  <script src="script.js"></script>
 </body>
+
 </html>
