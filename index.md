@@ -2,5 +2,5 @@
 
 # About me
 
-- [Hobbies](hobbies.md)
+- [Hobbies](hobbies.html)
 - [Projects](projects.md)
