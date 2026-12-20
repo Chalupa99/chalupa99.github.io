@@ -1,6 +1,4 @@
 # Projects
 
-- [Secret Santa](projects/secret_santa_adjusted.html)
+- [Secret Santa](projects/secret_santa/secret_santa.html)
 - [Downloader](projects/downloader.html)
-- [Grouping Tool](projects/grouping/grouping_tool.html)
-- [Data display](projects/table/index.html)
