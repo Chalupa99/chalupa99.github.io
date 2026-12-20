@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography</title>
+    <link rel="stylesheet" href="a_styles.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Contents</h2>
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
+                ☰ Contents
+            </button>
+        </div>
+
+        <nav class="sidebar-content" id="sidebar-content">
+            <ul>
+                <li><a href="../hobbies.html">← All hobbies</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#photo-journal">Photo journal</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header>Photography</header>
+
+        <section id="introduction">
+            <h3>Introduction</h3>
+            <p class="page-intro">
+                A collection of moments, places, and things that caught
+                my attention. Each photograph has its own little story.
+            </p>
+        </section>
+
+        <section id="photo-journal">
+            <h3>Photo journal</h3>
+
+            <div class="photo-journal">
+
+                <!-- PHOTO ENTRY 1 -->
+                <article class="photo-entry">
+                    <div class="photo-entry-image">
+                        <img src="../docs/assets/sheep.jpg" alt="Sheep on grass">
+                    </div>
+
+                    <div class="photo-description">
+                        <h3>Sheep on grass</h3>
+
+                        <div class="photo-meta">
+                            <p><strong>Date:</strong> Add date</p>
+                            <p><strong>Location:</strong> Add location</p>
+                        </div>
+
+                        <p>
+                            Write about the circumstances in which you
+                            took this photograph. What caught your eye?
+                            What was happening around you?
+                        </p>
+
+                        <div class="photo-thoughts">
+                            Write about how the moment made you feel,
+                            or why you wanted to capture it.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- COPY THE PHOTO ENTRY ABOVE TO ADD MORE PHOTOS -->
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const toggleButton = document.getElementById('sidebar-toggle');
+        const sidebarContent = document.getElementById('sidebar-content');
+        const mobileView = window.matchMedia('(max-width: 768px)');
+
+        function closeSidebar() {
+            sidebarContent.classList.remove('is-open');
+            toggleButton.setAttribute('aria-expanded', 'false');
+        }
+
+        function updateSidebar() {
+            if (mobileView.matches) {
+                closeSidebar();
+            } else {
+                sidebarContent.classList.add('is-open');
+                toggleButton.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        toggleButton.addEventListener('click', () => {
+            if (!mobileView.matches) return;
+
+            const isOpen = sidebarContent.classList.toggle('is-open');
+            toggleButton.setAttribute('aria-expanded', isOpen);
+        });
+
+        sidebarContent.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileView.matches) closeSidebar();
+            });
+        });
+
+        updateSidebar();
+        mobileView.addEventListener('change', updateSidebar);
+    </script>
+
+</body>
+
+</html>

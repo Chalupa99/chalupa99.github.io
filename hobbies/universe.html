@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universe</title>
+    <link rel="stylesheet" href="a_styles.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Contents</h2>
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
+                ☰ Contents
+            </button>
+        </div>
+
+        <nav class="sidebar-content" id="sidebar-content">
+            <ul>
+                <li><a href="../hobbies.html">← All hobbies</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#cosmology">Cosmology</a></li>
+                <li><a href="#astronomy">Astronomy</a></li>
+                <li><a href="#space-exploration">Space exploration</a></li>
+                <li><a href="#interesting-ideas">Interesting ideas</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header>The Universe</header>
+
+        <section id="introduction">
+            <h3>Introduction</h3>
+            <p class="page-intro">
+                A place for everything that fascinates me about the
+                universe: from the smallest particles to the largest
+                cosmic structures, and from the beginning of time
+                to the possibility of what lies beyond.
+            </p>
+        </section>
+
+        <section id="cosmology" class="topic-section">
+            <h3>Cosmology</h3>
+
+            <div class="content-card">
+                <h4>The Big Bang</h4>
+                <p>
+                    Add your notes, thoughts, and interesting facts
+                    about the origins and evolution of the universe.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h4>Dark matter and dark energy</h4>
+                <p>
+                    Explore the questions surrounding the composition
+                    and expansion of the universe.
+                </p>
+            </div>
+        </section>
+
+        <section id="astronomy" class="topic-section">
+            <h3>Astronomy</h3>
+
+            <div class="content-card">
+                <h4>Black holes</h4>
+                <p>
+                    Write about black holes, neutron stars, galaxies,
+                    stars, or other astronomical objects.
+                </p>
+            </div>
+        </section>
+
+        <section id="space-exploration" class="topic-section">
+            <h3>Space exploration</h3>
+
+            <div class="content-card">
+                <h4>Humanity beyond Earth</h4>
+                <p>
+                    Add notes about space missions, spacecraft,
+                    telescopes, and future exploration.
+                </p>
+            </div>
+        </section>
+
+        <section id="interesting-ideas" class="topic-section">
+            <h3>Interesting ideas and questions</h3>
+            <p>
+                A place for unanswered questions, theories,
+                discoveries, and ideas worth exploring.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const toggleButton = document.getElementById('sidebar-toggle');
+        const sidebarContent = document.getElementById('sidebar-content');
+        const mobileView = window.matchMedia('(max-width: 768px)');
+
+        function closeSidebar() {
+            sidebarContent.classList.remove('is-open');
+            toggleButton.setAttribute('aria-expanded', 'false');
+        }
+
+        function updateSidebar() {
+            if (mobileView.matches) {
+                closeSidebar();
+            } else {
+                sidebarContent.classList.add('is-open');
+                toggleButton.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        toggleButton.addEventListener('click', () => {
+            if (!mobileView.matches) return;
+
+            const isOpen = sidebarContent.classList.toggle('is-open');
+            toggleButton.setAttribute('aria-expanded', isOpen);
+        });
+
+        sidebarContent.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileView.matches) closeSidebar();
+            });
+        });
+
+        updateSidebar();
+        mobileView.addEventListener('change', updateSidebar);
+    </script>
+
+</body>
+
+</html>
