@@ -1,3 +1,7 @@
+/* ========================= */
+/* CSS VARIABLES              */
+/* ========================= */
+
 :root {
   --bg-main: #fdfaf6;
   --text-main: #2e2e2e;
@@ -7,87 +11,10 @@
   --sidebar-bg: #264653;
 }
 
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  display: flex;
-  min-height: 100vh;
-}
+/* ========================= */
+/* GENERAL IMPROVEMENTS       */
+/* ========================= */
 
-.sidebar {
-  width: 220px;
-  background-color: var(--sidebar-bg);
-  color: white;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.sidebar h2 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-
-.sidebar ul {
-  list-style: none;
-  padding: 0;
-}
-
-.sidebar ul li {
-  margin: 10px 0;
-}
-
-.sidebar ul li a {
-  color: var(--accent-orange);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.sidebar ul li a:hover {
-  color: var(--highlight);
-}
-
-.main {
-  flex: 1;
-  padding: 40px;
-  box-sizing: border-box;
-  overflow-y: auto;
-}
-
-header {
-  font-size: 2.8rem;
-  margin-bottom: 30px;
-  color: var(--accent-green);
-  border-bottom: 3px solid var(--highlight);
-  padding-bottom: 10px;
-}
-
-section {
-  margin-bottom: 50px;
-}
-
-section h3 {
-  font-size: 1.8rem;
-  margin-bottom: 10px;
-  color: var(--accent-orange);
-}
-
-section p {
-  line-height: 1.7;
-  font-size: 1.05rem;
-}
-
-.quote {
-  font-style: italic;
-  background-color: #ffffff;
-  border-left: 5px solid var(--accent-green);
-  padding: 10px 20px;
-  margin: 15px 0;
-  color: #444;
-}
-
-/* General improvements */
 * {
   box-sizing: border-box;
 }
@@ -105,7 +32,10 @@ body {
   min-height: 100vh;
 }
 
-/* Sidebar */
+/* ========================= */
+/* SIDEBAR                    */
+/* ========================= */
+
 .sidebar {
   width: 220px;
   flex-shrink: 0;
@@ -114,46 +44,38 @@ body {
   padding: 20px;
 }
 
-/* Main content */
-.main {
-  flex: 1;
-  min-width: 0;
-  padding: 40px;
+/* Sidebar header */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-/* Header */
-header {
-  font-size: 2.8rem;
-  margin-bottom: 30px;
-  color: var(--accent-green);
-  border-bottom: 3px solid var(--highlight);
-  padding-bottom: 10px;
+.sidebar-header h2 {
+  font-size: 1.4rem;
+  margin: 0 0 10px 0;
 }
 
-/* Sections */
-section {
-  margin-bottom: 50px;
+/* Toggle button - hidden on desktop */
+
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 0;
 }
 
-section h3 {
-  font-size: 1.8rem;
-  margin-bottom: 10px;
-  color: var(--accent-orange);
+/* Sidebar navigation */
+
+.sidebar-content {
+  overflow: visible;
 }
 
-/* Quote boxes */
-.quote {
-  font-style: italic;
-  background-color: #ffffff;
-  border-left: 5px solid var(--accent-green);
-  padding: 15px 20px;
-  margin: 15px 0;
-  color: #444;
-  line-height: 1.6;
-  overflow-wrap: break-word;
-}
-
-/* Links */
 .sidebar ul {
   list-style: none;
   padding: 0;
@@ -174,7 +96,57 @@ section h3 {
 }
 
 /* ========================= */
-/* TABLET AND MOBILE DEVICES  */
+/* MAIN CONTENT               */
+/* ========================= */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+}
+
+/* Main header */
+
+header {
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  color: var(--accent-green);
+  border-bottom: 3px solid var(--highlight);
+  padding-bottom: 10px;
+}
+
+/* Sections */
+
+section {
+  margin-bottom: 50px;
+}
+
+section h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: var(--accent-orange);
+}
+
+section p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+/* Quote boxes */
+
+.quote {
+  font-style: italic;
+  background-color: #ffffff;
+  border-left: 5px solid var(--accent-green);
+  padding: 15px 20px;
+  margin: 15px 0;
+  color: #444;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* ========================= */
+/* TABLET AND MOBILE          */
 /* ========================= */
 
 @media screen and (max-width: 768px) {
@@ -184,29 +156,67 @@ section h3 {
   }
 
   /* Sidebar moves to the top */
+
   .sidebar {
     width: 100%;
-    padding: 15px 20px;
+    padding: 12px 20px;
+    flex-shrink: 0;
   }
 
-  .sidebar h2 {
-    font-size: 1.2rem;
-    margin: 0 0 10px 0;
+  /* Hide desktop heading */
+
+  .sidebar-header {
+    justify-content: flex-start;
   }
 
-  .sidebar ul {
+  .sidebar-header h2 {
+    display: none;
+  }
+
+  /* Show mobile toggle button */
+
+  .sidebar-toggle {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Initially collapsed navigation */
+
+  .sidebar-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  /* Expanded navigation */
+
+  .sidebar-content.is-open {
+    max-height: 300px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .sidebar-content ul {
+    padding: 5px 0 10px 0;
     margin: 0;
   }
 
-  .sidebar ul li {
-    margin: 5px 0;
+  .sidebar-content li {
+    margin: 12px 0;
   }
 
-  /* Main content takes full width */
+  /* Main content */
+
   .main {
     width: 100%;
     padding: 25px 20px;
-    overflow-y: visible;
   }
 
   header {
@@ -230,7 +240,7 @@ section h3 {
 }
 
 /* ========================= */
-/* SMALL MOBILE DEVICES      */
+/* SMALL MOBILE DEVICES       */
 /* ========================= */
 
 @media screen and (max-width: 480px) {
@@ -255,94 +265,5 @@ section h3 {
     padding: 12px;
     margin: 12px 0;
     font-size: 0.9rem;
-  }
-}
-
-/* Sidebar header */
-.sidebar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.sidebar-header h2 {
-  margin-top: 0;
-}
-
-/* Toggle button - hidden on desktop */
-.sidebar-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  padding: 8px 0;
-}
-
-/* Sidebar navigation */
-.sidebar-content {
-  overflow: hidden;
-}
-
-/* Mobile layout */
-@media screen and (max-width: 768px) {
-
-  body {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    padding: 12px 20px;
-    flex-shrink: 0;
-  }
-
-  .sidebar-header h2 {
-    display: none;
-  }
-
-  .sidebar-header {
-    justify-content: flex-start;
-  }
-
-  .sidebar-toggle {
-    display: block;
-    width: 100%;
-    text-align: left;
-  }
-
-  /* Initially collapsed */
-  .sidebar-content {
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-10px);
-    transition:
-      max-height 0.4s ease,
-      opacity 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  /* Expanded state */
-  .sidebar-content.is-open {
-    max-height: 200px;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .sidebar-content ul {
-    padding: 5px 0 10px 0;
-    margin: 0;
-  }
-
-  .sidebar-content li {
-    margin: 12px 0;
-  }
-
-  .main {
-    width: 100%;
-    padding: 25px 20px;
-    overflow-y: visible;
   }
 }
