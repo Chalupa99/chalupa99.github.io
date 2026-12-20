@@ -1,6 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travelling Blog</title>
-  <link rel="stylesheet" href="a_styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travelling</title>
+  <link rel="stylesheet" href="a_styles.css">
 </head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Contents</h2>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
+        ☰ Contents
+      </button>
+    </div>
+
+    <nav class="sidebar-content" id="sidebar-content">
+      <ul>
+        <li><a href="../hobbies.html">← All hobbies</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#trips">Visited places</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header>Travelling</header>
+
+    <section id="introduction">
+      <h3>Places I've visited</h3>
+      <p class="page-intro">
+        A personal travel journal documenting the places I've
+        visited, the experiences I've had, and the things I've
+        learned along the way.
+      </p>
+    </section>
+
+    <section id="trips">
+      <h3>My trips</h3>
+
+      <div class="travel-journal">
+
+        <!-- TRIP ENTRY 1: COPY THIS BLOCK FOR EACH NEW TRIP -->
+
+        <article class="travel-entry">
+
+          <div class="travel-entry-header">
+            <h3>City / Country</h3>
+            <p>A short sentence or impression of the trip.</p>
+          </div>
+
+          <div class="travel-meta">
+            <div class="travel-meta-item">
+              <strong>Start date</strong>
+              DD.MM.YYYY
+            </div>
+
+            <div class="travel-meta-item">
+              <strong>End date</strong>
+              DD.MM.YYYY
+            </div>
+
+            <div class="travel-meta-item">
+              <strong>Duration</strong>
+              X days
+            </div>
+
+            <div class="travel-meta-item">
+              <strong>Travel companions</strong>
+              Solo / With friends / Family
+            </div>
+
+            <div class="travel-meta-item">
+              <strong>Total cost</strong>
+              Amount and currency
+            </div>
+
+            <div class="travel-meta-item">
+              <strong>Travel type</strong>
+              Holiday / City break / Road trip / Other
+            </div>
+          </div>
+
+          <div class="travel-entry-content">
+
+            <h4>My experience</h4>
+            <p>
+              Describe the trip. What did you do?
+              What places did you visit? What stood out?
+            </p>
+
+            <h4>Highlights</h4>
+            <p>
+              Write about your favourite moments,
+              places, food, activities, or encounters.
+            </p>
+
+            <div class="travel-pros-cons">
+
+              <div class="travel-pros">
+                <h4>Pros</h4>
+                <ul>
+                  <li>What did you enjoy?</li>
+                  <li>What was worth the money?</li>
+                  <li>What would you recommend?</li>
+                </ul>
+              </div>
+
+              <div class="travel-cons">
+                <h4>Cons</h4>
+                <ul>
+                  <li>What disappointed you?</li>
+                  <li>What could have been better?</li>
+                  <li>What would you avoid next time?</li>
+                </ul>
+              </div>
+
+            </div>
+
+            <h4>Overall impression</h4>
+            <p>
+              Would you visit again? Would you recommend
+              this destination? What did you take away
+              from the experience?
+            </p>
+
+          </div>
+        </article>
+
+        <!-- ADD ANOTHER TRIP ENTRY HERE -->
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggleButton = document.getElementById('sidebar-toggle');
+    const sidebarContent = document.getElementById('sidebar-content');
+    const mobileView = window.matchMedia('(max-width: 768px)');
+
+    function closeSidebar() {
+      sidebarContent.classList.remove('is-open');
+      toggleButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function updateSidebar() {
+      if (mobileView.matches) {
+        closeSidebar();
+      } else {
+        sidebarContent.classList.add('is-open');
+        toggleButton.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    toggleButton.addEventListener('click', () => {
+      if (!mobileView.matches) return;
+      const isOpen = sidebarContent.classList.toggle('is-open');
+      toggleButton.setAttribute('aria-expanded', isOpen);
+    });
+
+    sidebarContent.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileView.matches) closeSidebar();
+      });
+    });
+
+    updateSidebar();
+    mobileView.addEventListener('change', updateSidebar);
+  </script>
+
+</body>
+
+</html>

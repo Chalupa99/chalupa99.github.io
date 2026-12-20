@@ -1,6 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Games Blog</title>
-  <link rel="stylesheet" href="a_styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Games</title>
+  <link rel="stylesheet" href="a_styles.css">
 </head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Contents</h2>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
+        ☰ Contents
+      </button>
+    </div>
+
+    <nav class="sidebar-content" id="sidebar-content">
+      <ul>
+        <li><a href="../hobbies.html">← All hobbies</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#steam">Steam profile</a></li>
+        <li><a href="#games">Games</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <header>Video Games</header>
+
+    <section id="introduction">
+      <h3>My gaming corner</h3>
+      <p class="page-intro">
+        A collection of games I've played, my experiences,
+        favourite titles, and personal ratings.
+      </p>
+    </section>
+
+    <!-- STEAM PROFILE -->
+
+    <section id="steam">
+      <div class="steam-profile">
+
+        <div>
+          <h3>My Steam profile</h3>
+          <p>
+            Find me on Steam and see what I've been playing.
+          </p>
+        </div>
+
+        <!-- Replace the URL with your actual Steam profile URL -->
+        <a href="https://steamcommunity.com/id/YOUR_STEAM_ID/" target="_blank" rel="noopener noreferrer">
+          Visit my Steam profile ↗
+        </a>
+
+      </div>
+    </section>
+
+    <!-- GAME LIST -->
+
+    <section id="games">
+      <h3>Games I've played</h3>
+
+      <div class="game-list">
+
+        <!-- GAME ENTRY 1: COPY THIS BLOCK FOR EACH NEW GAME -->
+
+        <article class="game-entry">
+
+          <div class="game-cover game-cover-placeholder">
+            Game cover
+          </div>
+
+          <div class="game-details">
+
+            <h3>Game title</h3>
+
+            <div class="game-meta">
+
+              <p>
+                <strong>Hours played:</strong>
+                XX hours
+              </p>
+
+              <p>
+                <strong>Genre:</strong>
+                RPG / MMO / MOBA / FPS / Strategy
+              </p>
+
+              <p>
+                <strong>Game mode:</strong>
+                Single-player / Multiplayer / Co-op
+              </p>
+
+              <p>
+                <strong>Platform:</strong>
+                PC / PlayStation / Xbox / Other
+              </p>
+
+            </div>
+
+            <p><strong>My rating:</strong></p>
+
+            <!-- Change the number of filled stars (★) -->
+            <div class="game-rating" aria-label="Rating: 4 out of 5 stars">
+              ★★★★☆
+            </div>
+
+            <div class="game-ign">
+              <strong>My IGN:</strong>
+              Your in-game nickname
+            </div>
+
+            <h4>My experience</h4>
+
+            <p>
+              Write about your experience with the game.
+              What did you enjoy? What made it memorable?
+              Would you recommend it?
+            </p>
+
+          </div>
+        </article>
+
+        <!-- ADD ANOTHER GAME ENTRY HERE -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const toggleButton = document.getElementById('sidebar-toggle');
+    const sidebarContent = document.getElementById('sidebar-content');
+    const mobileView = window.matchMedia('(max-width: 768px)');
+
+    function closeSidebar() {
+      sidebarContent.classList.remove('is-open');
+      toggleButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function updateSidebar() {
+      if (mobileView.matches) {
+        closeSidebar();
+      } else {
+        sidebarContent.classList.add('is-open');
+        toggleButton.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    toggleButton.addEventListener('click', () => {
+      if (!mobileView.matches) return;
+      const isOpen = sidebarContent.classList.toggle('is-open');
+      toggleButton.setAttribute('aria-expanded', isOpen);
+    });
+
+    sidebarContent.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileView.matches) closeSidebar();
+      });
+    });
+
+    updateSidebar();
+    mobileView.addEventListener('change', updateSidebar);
+  </script>
+
+</body>
+
+</html>

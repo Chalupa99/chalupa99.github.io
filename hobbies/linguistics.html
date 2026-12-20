@@ -1,6 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linguistics Blog</title>
-  <link rel="stylesheet" href="a_styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linguistics</title>
+  <link rel="stylesheet" href="a_styles.css">
 </head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Contents</h2>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
+        ☰ Contents
+      </button>
+    </div>
+
+    <nav class="sidebar-content" id="sidebar-content">
+      <ul>
+        <li><a href="../hobbies.html">← All hobbies</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#words">Words and expressions</a></li>
+        <li><a href="#phrases">Interesting phrases</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header>Linguistics</header>
+
+    <section id="introduction">
+      <h3>Words, languages and expressions</h3>
+      <p class="page-intro">
+        A collection of interesting words, expressions, and
+        phrases from different languages. Some are difficult
+        to translate, some carry interesting cultural meanings,
+        and others simply sound beautiful.
+      </p>
+    </section>
+
+    <section id="words">
+      <h3>Interesting words</h3>
+
+      <div class="language-list">
+
+        <!-- WORD ENTRY 1: COPY THIS BLOCK FOR EACH NEW WORD -->
+
+        <article class="language-entry">
+
+          <h3>Example word</h3>
+
+          <div class="language-meta">
+            <span><strong>Language:</strong> Language name</span>
+            <span><strong>Category:</strong> Emotion / Nature / Culture</span>
+          </div>
+
+          <p class="language-original">
+            Original word or expression
+          </p>
+
+          <p>
+            <strong>Pronunciation:</strong>
+            Add pronunciation or phonetic transcription.
+          </p>
+
+          <p class="language-translation">
+            English translation: Write the translation here.
+          </p>
+
+          <div class="language-explanation">
+            <strong>Explanation:</strong>
+            <p>
+              Explain what the word means, how it is used,
+              and whether there is a direct English equivalent.
+            </p>
+          </div>
+
+          <div class="language-note">
+            Add a personal observation, cultural context,
+            or an example of how the word is used.
+          </div>
+
+        </article>
+
+        <!-- ADD ANOTHER WORD HERE -->
+
+      </div>
+    </section>
+
+    <section id="phrases">
+      <h3>Interesting phrases and expressions</h3>
+
+      <div class="language-list">
+
+        <!-- PHRASE ENTRY 1 -->
+
+        <article class="language-entry">
+
+          <h3>Example expression</h3>
+
+          <div class="language-meta">
+            <span><strong>Language:</strong> Language name</span>
+            <span><strong>Type:</strong> Idiom / Proverb / Slang</span>
+          </div>
+
+          <p class="language-original">
+            Original phrase in its language
+          </p>
+
+          <p class="language-translation">
+            Literal translation: Write it here.
+          </p>
+
+          <p class="language-translation">
+            Actual meaning: Write it here.
+          </p>
+
+          <div class="language-explanation">
+            <strong>Explanation:</strong>
+            <p>
+              Explain the meaning, context, and situations
+              in which this phrase is commonly used.
+            </p>
+          </div>
+
+          <div class="language-note">
+            Add an interesting cultural or linguistic detail.
+          </div>
+
+        </article>
+
+        <!-- ADD ANOTHER PHRASE HERE -->
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggleButton = document.getElementById('sidebar-toggle');
+    const sidebarContent = document.getElementById('sidebar-content');
+    const mobileView = window.matchMedia('(max-width: 768px)');
+
+    function closeSidebar() {
+      sidebarContent.classList.remove('is-open');
+      toggleButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function updateSidebar() {
+      if (mobileView.matches) {
+        closeSidebar();
+      } else {
+        sidebarContent.classList.add('is-open');
+        toggleButton.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    toggleButton.addEventListener('click', () => {
+      if (!mobileView.matches) return;
+      const isOpen = sidebarContent.classList.toggle('is-open');
+      toggleButton.setAttribute('aria-expanded', isOpen);
+    });
+
+    sidebarContent.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileView.matches) closeSidebar();
+      });
+    });
+
+    updateSidebar();
+    mobileView.addEventListener('change', updateSidebar);
+  </script>
+
+</body>
+
+</html>
