@@ -41,20 +41,31 @@
         <section id="photo-journal">
             <h3>Photo journal</h3>
 
+            <div class="sort-controls">
+                <label for="sort-order">Sort photographs:</label>
+
+                <select id="sort-order">
+                    <option value="date-desc">Newest first</option>
+                    <option value="date-asc">Oldest first</option>
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="name-desc">Name Z-A</option>
+                </select>
+            </div>
+
             <div class="photo-journal">
 
                 <!-- PHOTO ENTRY 1 -->
-                <article class="photo-entry">
+                <article class="photo-entry" data-date="2024-10-17" data-name="Sheep on grass">
                     <div class="photo-entry-image">
-                        <img src="../docs/assets/sheep.jpg" alt="Sheep on grass">
+                        <img src="../docs/photography/sheep.jpg" alt="Sheep on grass">
                     </div>
 
                     <div class="photo-description">
                         <h3>Sheep on grass</h3>
 
                         <div class="photo-meta">
-                            <p><strong>Date:</strong> Add date</p>
-                            <p><strong>Location:</strong> Add location</p>
+                            <p><strong>Date:</strong> 17/10/24</p>
+                            <p><strong>Location:</strong> Devin Castle, Bratislava, Slovakia</p>
                         </div>
 
                         <p>
@@ -70,13 +81,55 @@
                     </div>
                 </article>
 
-                <!-- COPY THE PHOTO ENTRY ABOVE TO ADD MORE PHOTOS -->
+                <!-- PHOTO ENTRY 2 -->
+                <article class="photo-entry" data-date="2023-07-05" data-name="Temple of Augustus">
+                    <div class="photo-entry-image">
+                        <img src="../docs/photography/pula.jpg" alt="Temple of Augustus">
+                    </div>
+
+                    <div class="photo-description">
+                        <h3>Temple of Augustus</h3>
+
+                        <div class="photo-meta">
+                            <p><strong>Date:</strong> 05/07/23</p>
+                            <p><strong>Location:</strong> Temple of Augustus, Pula, Croatia</p>
+                        </div>
+
+                        <p>
+                        <ul>
+                            <li>Well-presserved temple dedicated to the first Roman emperor, Augustus</li>
+                            <li>Probably built during the emperor's lifetime at some point between 27 BC and his death
+                                in AD 14.</li>
+                            <li>It is located in the forum of Pula, the main square of the city.</li>
+                            <li>The temple stands on a podium and measures approximately 14 metres in height from its
+                                base to the top of the roof. Above the podium rises a tetrastyle prostyle porch
+                                featuring Corinthian columns, each approximately 5.5 metres in height.</li>
+                            <li>The richly decorated frieze is similar to that of a somewhat larger and more recent
+                                temple, the Maison Carrée in Nîmes, France. These two
+                                temples are considered the two best complete Roman monuments outside Italy</li>
+                        </ul>
+
+                        </p>
+
+                        <div class="photo-thoughts">
+                            I remember being in awe of the ancient architecture and the history that surrounded me,
+                            in the contrast of the small city of Pula it seemed so impressive compared to the
+                            insigniface of its surroundings.
+                            Also I had this really old phone camera and I was trying to experiment with the angle of the
+                            shot to make it look more impressive
+                            and I am not sure if it worked but I like the results anyway.
+                        </div>
+                    </div>
+                </article>
 
             </div>
         </section>
     </main>
 
     <script>
+
+        // SIDEBAR FUNCTIONALITY
+
         const toggleButton = document.getElementById('sidebar-toggle');
         const sidebarContent = document.getElementById('sidebar-content');
         const mobileView = window.matchMedia('(max-width: 768px)');
@@ -110,6 +163,53 @@
 
         updateSidebar();
         mobileView.addEventListener('change', updateSidebar);
+
+        // PHOTO SORTING FUNCTIONALITY
+
+        const photoJournal = document.querySelector('.photo-journal');
+        const sortSelect = document.getElementById('sort-order');
+
+        function sortPhotos() {
+            const entries = Array.from(
+                photoJournal.querySelectorAll('.photo-entry')
+            );
+
+            const sortOrder = sortSelect.value;
+
+            entries.sort((a, b) => {
+                const nameA = a.dataset.name || '';
+                const nameB = b.dataset.name || '';
+
+                const dateA = a.dataset.date || '';
+                const dateB = b.dataset.date || '';
+
+                switch (sortOrder) {
+                    case 'date-asc':
+                        return dateA.localeCompare(dateB);
+
+                    case 'date-desc':
+                        return dateB.localeCompare(dateA);
+
+                    case 'name-asc':
+                        return nameA.localeCompare(nameB);
+
+                    case 'name-desc':
+                        return nameB.localeCompare(nameA);
+
+                    default:
+                        return 0;
+                }
+            });
+
+            entries.forEach(entry => {
+                photoJournal.appendChild(entry);
+            });
+        }
+
+        sortSelect.addEventListener('change', sortPhotos);
+
+        // Apply the default sorting when the page loads
+        sortPhotos();
     </script>
 
 </body>

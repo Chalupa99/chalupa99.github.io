@@ -2,171 +2,331 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Games</title>
-  <link rel="stylesheet" href="a_styles.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Video Games</title>
+	<link rel="stylesheet" href="a_styles.css">
 </head>
 
 <body>
 
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <h2>Contents</h2>
-      <button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
-        ☰ Contents
-      </button>
-    </div>
+	<aside class="sidebar">
+		<div class="sidebar-header">
+			<h2>Contents</h2>
+			<button class="sidebar-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">
+				☰ Contents
+			</button>
+		</div>
 
-    <nav class="sidebar-content" id="sidebar-content">
-      <ul>
-        <li><a href="../hobbies.html">← All hobbies</a></li>
-        <li><a href="#introduction">Introduction</a></li>
-        <li><a href="#steam">Steam profile</a></li>
-        <li><a href="#games">Games</a></li>
-      </ul>
-    </nav>
-  </aside>
+		<nav class="sidebar-content" id="sidebar-content">
+			<ul>
+				<li><a href="../hobbies.html">← All hobbies</a></li>
+				<li><a href="#introduction">Introduction</a></li>
+				<li><a href="#steam">Steam profile</a></li>
+				<li><a href="#games">Games</a></li>
+			</ul>
+		</nav>
+	</aside>
 
-  <main class="main">
+	<main class="main">
 
-    <header>Video Games</header>
+		<header>Video Games</header>
 
-    <section id="introduction">
-      <h3>My gaming corner</h3>
-      <p class="page-intro">
-        A collection of games I've played, my experiences,
-        favourite titles, and personal ratings.
-      </p>
-    </section>
+		<section id="introduction">
+			<h3>My gaming corner</h3>
+			<p class="page-intro">
+				A collection of games I've played, my experiences,
+				favourite titles, and personal ratings.
+			</p>
+		</section>
 
-    <!-- STEAM PROFILE -->
+		<!-- STEAM PROFILE -->
 
-    <section id="steam">
-      <div class="steam-profile">
+		<section id="steam">
+			<div class="steam-profile">
 
-        <div>
-          <h3>My Steam profile</h3>
-          <p>
-            Find me on Steam and see what I've been playing.
-          </p>
-        </div>
+				<div>
+					<h3>My Steam profile</h3>
+					<p>
+						Find me on Steam and see what I've been playing.
+					</p>
+				</div>
 
-        <!-- Replace the URL with your actual Steam profile URL -->
-        <a href="https://steamcommunity.com/id/YOUR_STEAM_ID/" target="_blank" rel="noopener noreferrer">
-          Visit my Steam profile ↗
-        </a>
+				<a href="https://s.team/p/kvt-rmhg/TVHMVFFM" target="_blank" rel="noopener noreferrer">
+					Visit my Steam profile ↗
+				</a>
 
-      </div>
-    </section>
+			</div>
+		</section>
 
-    <!-- GAME LIST -->
+		<!-- GAME LIST -->
 
-    <section id="games">
-      <h3>Games I've played</h3>
+		<section id="games">
 
-      <div class="game-list">
+			<h3>Games I've played</h3>
 
-        <!-- GAME ENTRY 1: COPY THIS BLOCK FOR EACH NEW GAME -->
+			<!-- SORTING CONTROLS -->
 
-        <article class="game-entry">
+			<div class="sort-controls">
+				<label for="sort-order">Sort games by:</label>
 
-          <div class="game-cover game-cover-placeholder">
-            Game cover
-          </div>
+				<select id="sort-order">
+					<option value="name-asc">Name (A-Z)</option>
+					<option value="name-desc">Name (Z-A)</option>
+					<option value="hours-desc">Most hours played</option>
+					<option value="hours-asc">Fewest hours played</option>
+					<option value="rating-desc">Highest rating</option>
+					<option value="rating-asc">Lowest rating</option>
+				</select>
+			</div>
 
-          <div class="game-details">
+			<div class="game-list">
 
-            <h3>Game title</h3>
+				<!-- GAME ENTRY: COPY THIS BLOCK FOR EACH NEW GAME -->
 
-            <div class="game-meta">
+				<article class="game-entry" data-name="Game title" data-hours="120" data-rating="4">
 
-              <p>
-                <strong>Hours played:</strong>
-                XX hours
-              </p>
+					<div class="game-cover game-cover-placeholder">
+						Game cover
+					</div>
 
-              <p>
-                <strong>Genre:</strong>
-                RPG / MMO / MOBA / FPS / Strategy
-              </p>
+					<div class="game-details">
 
-              <p>
-                <strong>Game mode:</strong>
-                Single-player / Multiplayer / Co-op
-              </p>
+						<h3>Game title</h3>
 
-              <p>
-                <strong>Platform:</strong>
-                PC / PlayStation / Xbox / Other
-              </p>
+						<div class="game-meta">
 
-            </div>
+							<p>
+								<strong>Hours played:</strong>
+								120 hours
+							</p>
 
-            <p><strong>My rating:</strong></p>
+							<p>
+								<strong>Genre:</strong>
+								RPG / MMO / MOBA / FPS / Strategy
+							</p>
 
-            <!-- Change the number of filled stars (★) -->
-            <div class="game-rating" aria-label="Rating: 4 out of 5 stars">
-              ★★★★☆
-            </div>
+							<p>
+								<strong>Game mode:</strong>
+								Single-player / Multiplayer / Co-op
+							</p>
 
-            <div class="game-ign">
-              <strong>My IGN:</strong>
-              Your in-game nickname
-            </div>
+							<p>
+								<strong>Platform:</strong>
+								Steam / Xbox / Epic Games / Other
+							</p>
 
-            <h4>My experience</h4>
+						</div>
 
-            <p>
-              Write about your experience with the game.
-              What did you enjoy? What made it memorable?
-              Would you recommend it?
-            </p>
+						<div class="game-rating-container">
+							<strong>My rating:</strong>
+							<!-- Change data-rating to a number between 0 and 5 -->
+							<div class="game-rating" data-rating="4"></div>
+						</div>
 
-          </div>
-        </article>
+						<div class="game-ign">
+							<strong>My IGN:</strong>
+							Your in-game nickname
+						</div>
 
-        <!-- ADD ANOTHER GAME ENTRY HERE -->
+						<h4>My experience</h4>
 
-      </div>
-    </section>
+						<p>
+							Write about your experience with the game.
+							What did you enjoy? What made it memorable?
+							Would you recommend it?
+						</p>
 
-  </main>
+					</div>
+				</article>
 
-  <script>
-    const toggleButton = document.getElementById('sidebar-toggle');
-    const sidebarContent = document.getElementById('sidebar-content');
-    const mobileView = window.matchMedia('(max-width: 768px)');
+				<article class="game-entry" data-name="Another game" data-hours="50" data-rating="5">
 
-    function closeSidebar() {
-      sidebarContent.classList.remove('is-open');
-      toggleButton.setAttribute('aria-expanded', 'false');
-    }
+					<div class="game-cover">
+						<img src="../docs/games/witcher_3.jpg" alt="Game cover">
+					</div>
 
-    function updateSidebar() {
-      if (mobileView.matches) {
-        closeSidebar();
-      } else {
-        sidebarContent.classList.add('is-open');
-        toggleButton.setAttribute('aria-expanded', 'true');
-      }
-    }
+					<div class="game-details">
 
-    toggleButton.addEventListener('click', () => {
-      if (!mobileView.matches) return;
-      const isOpen = sidebarContent.classList.toggle('is-open');
-      toggleButton.setAttribute('aria-expanded', isOpen);
-    });
+						<h3>Witcher 3</h3>
 
-    sidebarContent.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (mobileView.matches) closeSidebar();
-      });
-    });
+						<div class="game-meta">
 
-    updateSidebar();
-    mobileView.addEventListener('change', updateSidebar);
-  </script>
+							<p>
+								<strong>Hours played:</strong>
+								100 hours
+							</p>
+
+							<p>
+								<strong>Genre:</strong>
+								RPG, Action, Adventure
+							</p>
+
+							<p>
+								<strong>Game mode:</strong>
+								Single-player
+							</p>
+
+							<p>
+								<strong>Platform:</strong>
+								Steam
+							</p>
+
+						</div>
+
+						<div class="game-rating-container">
+							<strong>My rating:</strong>
+							<div class="game-rating" data-rating="5"></div>
+						</div>
+
+						<div class="game-ign">
+							<strong>My IGN:</strong>
+							N/A
+						</div>
+
+						<h4>My experience</h4>
+
+						<p>
+							As of writing the review I have not finished the full story, so without rating the story I
+							can say the game feels amazing to play.
+							The combat is smooth and feels good, there are various styles of fighting to choose from,
+							each is interesting. Exploring is fun and gathering resources (at least on normal
+							difficulty) is easy and does not require extra effort. Graphics is beautiful to look at (at
+							least at high graphics settings).
+						</p>
+
+					</div>
+				</article>
+
+			</div>
+		</section>
+
+	</main>
+
+	<script>
+
+		// SIDEBAR FUNCTIONALITY
+
+		const toggleButton = document.getElementById('sidebar-toggle');
+		const sidebarContent = document.getElementById('sidebar-content');
+		const mobileView = window.matchMedia('(max-width: 768px)');
+
+		function closeSidebar() {
+			sidebarContent.classList.remove('is-open');
+			toggleButton.setAttribute('aria-expanded', 'false');
+		}
+
+		function updateSidebar() {
+			if (mobileView.matches) {
+				closeSidebar();
+			} else {
+				sidebarContent.classList.add('is-open');
+				toggleButton.setAttribute('aria-expanded', 'true');
+			}
+		}
+
+		toggleButton.addEventListener('click', () => {
+			if (!mobileView.matches) return;
+
+			const isOpen = sidebarContent.classList.toggle('is-open');
+			toggleButton.setAttribute('aria-expanded', isOpen);
+		});
+
+		sidebarContent.querySelectorAll('a').forEach(link => {
+			link.addEventListener('click', () => {
+				if (mobileView.matches) closeSidebar();
+			});
+		});
+
+		updateSidebar();
+		mobileView.addEventListener('change', updateSidebar);
+
+
+		// AUTOMATIC RATING GENERATION
+
+		document.querySelectorAll('.game-rating').forEach(element => {
+
+			const rating = Number(element.dataset.rating);
+
+			// Validate the rating and limit it to 0–5
+			const safeRating = Number.isFinite(rating)
+				? Math.max(0, Math.min(5, Math.round(rating)))
+				: 0;
+
+			const fullStars = '★'.repeat(safeRating);
+			const emptyStars = '☆'.repeat(5 - safeRating);
+
+			element.textContent = fullStars + emptyStars;
+
+			element.setAttribute(
+				'aria-label',
+				`Rating: ${safeRating} out of 5 stars`
+			);
+
+		});
+
+
+		// GAME SORTING FUNCTIONALITY
+
+		const gameList = document.querySelector('.game-list');
+		const sortSelect = document.getElementById('sort-order');
+
+		function sortGames() {
+
+			const games = Array.from(
+				gameList.querySelectorAll('.game-entry')
+			);
+
+			const sortOrder = sortSelect.value;
+
+			games.sort((a, b) => {
+
+				const nameA = a.dataset.name || '';
+				const nameB = b.dataset.name || '';
+
+				const hoursA = Number(a.dataset.hours) || 0;
+				const hoursB = Number(b.dataset.hours) || 0;
+
+				const ratingA = Number(a.dataset.rating) || 0;
+				const ratingB = Number(b.dataset.rating) || 0;
+
+				switch (sortOrder) {
+
+					case 'name-asc':
+						return nameA.localeCompare(nameB);
+
+					case 'name-desc':
+						return nameB.localeCompare(nameA);
+
+					case 'hours-asc':
+						return hoursA - hoursB;
+
+					case 'hours-desc':
+						return hoursB - hoursA;
+
+					case 'rating-asc':
+						return ratingA - ratingB;
+
+					case 'rating-desc':
+						return ratingB - ratingA;
+
+					default:
+						return 0;
+				}
+
+			});
+
+			// Reinsert games in their new order
+			games.forEach(game => gameList.appendChild(game));
+
+		}
+
+		sortSelect.addEventListener('change', sortGames);
+
+		// Apply default sorting when the page loads
+		sortGames();
+
+	</script>
 
 </body>
 
